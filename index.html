@@ -5,23 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FUTSGAME CS ZONE - Sunucuya Bağlan</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14161a;color:#e8e8e8;font-family:Segoe UI,Arial,sans-serif;text-align:center}
-main{padding:24px;max-width:420px}
-h1{font-size:22px;margin:0 0 16px}
-p{color:#a9adb5;line-height:1.5}
-a.btn{display:block;margin:12px 0;padding:14px 24px;border-radius:8px;background:#2e9e4f;color:#fff;text-decoration:none;font-size:18px;font-weight:600}
-a.btn small{display:block;font-size:13px;font-weight:400;opacity:.85}
-a.btn.acik{background:#2f6fb3}
-code{display:block;padding:10px;border-radius:6px;background:#23262d;color:#e8e8e8;user-select:all}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#e8e8e8;font-family:Segoe UI,Arial,sans-serif;text-align:center;
+background:
+radial-gradient(circle at 0% 100%,rgba(222,155,53,.28),transparent 55%),
+radial-gradient(circle at 100% 0%,rgba(93,121,174,.34),transparent 55%),
+repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),
+repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),
+#0e1116;background-attachment:fixed}
+svg.radar{position:fixed;left:50%;top:50%;width:min(150vmin,1100px);height:min(150vmin,1100px);transform:translate(-50%,-50%);opacity:.1;z-index:-1}
+main{padding:24px;width:100%;max-width:460px}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:3px;font-style:italic}
+h1 span{color:#de9b35}
+.alt{margin:4px 0 20px;color:#8fa3c8;font-size:13px;letter-spacing:8px;text-transform:uppercase}
+a.btn{position:relative;display:flex;flex-direction:column;justify-content:center;height:120px;margin:16px 0;padding:0 24px;overflow:hidden;text-align:left;text-decoration:none;color:#fff;
+clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:transform .12s,filter .12s}
+a.btn:hover{transform:scale(1.03);filter:brightness(1.15)}
+a.btn:focus-visible{filter:brightness(1.3)}
+a.btn b{position:relative;font-size:24px;letter-spacing:1px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+a.btn small{position:relative;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+a.btn svg{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+a.kapali{background:repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 14px,transparent 14px 28px),linear-gradient(100deg,#7a4a0f,#de9b35)}
+a.acik{background:repeating-linear-gradient(45deg,rgba(0,0,0,.14) 0 14px,transparent 14px 28px),linear-gradient(100deg,#1f3564,#5d79ae)}
+p{color:#a9adb5;line-height:1.5;font-size:14px}
+code{display:block;padding:10px;border:1px solid #2c323d;background:rgba(10,12,16,.8);color:#e8e8e8;user-select:all}
 </style>
 </head>
 <body>
+<svg class="radar" viewBox="0 0 200 200" fill="none" stroke="#fff" aria-hidden="true">
+<circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="20"/>
+<path d="M100 2V198M2 100H198" />
+<path d="M100 100 L169 31 A98 98 0 0 1 198 100 Z" fill="#fff" fill-opacity=".25" stroke="none"/>
+<g fill="#fff" stroke="none" font-family="Arial" font-weight="bold" font-size="18"><text x="36" y="62">A</text><text x="148" y="150">B</text></g>
+</svg>
 <main>
-<h1>FUTSGAME CS ZONE</h1>
-<a class="btn" id="kapali" href="#">CS2 kapalı<small>Oyunu aç ve sunucuya gir</small></a>
-<a class="btn acik" id="acik" href="#">CS2 açık<small>Sunucuya bağlan</small></a>
-<p>Steam veya tarayıcı onay sorarsa izin ver.</p>
-<p>Oyun bağlanmazsa CS2 konsoluna şunu yapıştır:</p>
+<h1>FUTSGAME <span>CS ZONE</span></h1>
+<div class="alt">Deathmatch</div>
+<a class="btn kapali" id="kapali" href="#">
+<svg width="190" height="70" viewBox="0 0 200 72" fill="#000" fill-opacity=".45" aria-hidden="true">
+<polygon points="0,30 42,25 46,38 10,54 1,50"/>
+<rect x="40" y="24" width="72" height="14"/>
+<rect x="112" y="26" width="34" height="11"/>
+<rect x="112" y="20" width="40" height="4"/>
+<rect x="146" y="29" width="50" height="4"/>
+<polygon points="182,29 186,17 190,29"/>
+<path d="M78 38H95Q99 57 114 66L101 72Q82 60 78 38Z"/>
+<polygon points="52,38 65,38 58,62 46,59"/>
+</svg>
+<b>CS2 KAPALI</b><small>Oyunu aç ve sunucuya gir</small>
+</a>
+<a class="btn acik" id="acik" href="#">
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="5" aria-hidden="true">
+<circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="22" stroke-width="2"/>
+<path d="M50 0V34M50 66V100M0 50H34M66 50H100"/>
+<circle cx="50" cy="50" r="3"/>
+</svg>
+<b>CS2 AÇIK</b><small>Sunucuya bağlan</small>
+</a>
+<p>Steam veya tarayıcı onay sorarsa izin ver.<br>Oyun bağlanmazsa CS2 konsoluna şunu yapıştır:</p>
 <code id="cmd"></code>
 </main>
 <script>
